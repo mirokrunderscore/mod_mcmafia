@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "mod_do_mcmafia_plugin",
+  "version": "${version}",
+  "name": "Mod do mcMafia plugin",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/mod_do_mcmafia_plugin/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "mcMafia.mod_do_mcmafia_plugin.client.Mod_do_mcmafia_pluginDataGenerator"
+    ],
+    "client": [
+      "mcMafia.mod_do_mcmafia_plugin.client.Mod_do_mcmafia_pluginClient"
+    ],
+    "main": [
+      "mcMafia.mod_do_mcmafia_plugin.Mod_do_mcmafia_plugin"
+    ]
+  },
+  "mixins": [
+    "mod_do_mcmafia_plugin.mixins.json",
+    {
+      "config": "mod_do_mcmafia_plugin.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
